@@ -41,7 +41,7 @@ export function Home() {
             <h1 className="heading-lg text-[var(--color-cream)] mb-6 leading-tight">
               A little messy. A lot delicious.
             </h1>
-            <p className="body-lg text-[var(--color-cream)]/90 mb-10 max-w-lg">
+            <p className="body-lg text-white mb-10 max-w-lg">
               Family-owned smash burger food truck in Orlando, Florida. Handcrafted burgers, slow-cooked pulled
               pork, crispy fries, and tots — made fresh to order.
             </p>
