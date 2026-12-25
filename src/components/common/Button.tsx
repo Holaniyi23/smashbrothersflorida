@@ -15,16 +15,16 @@ type ButtonBaseProps = {
 };
 
 const base =
-  'inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-all duration-200 ' +
-  'focus-visible:outline-[var(--color-orange)] focus-visible:outline-offset-3';
+  'inline-flex items-center justify-center gap-2 rounded-full font-[600] text-sm tracking-[0.05em] transition-all duration-200 ' +
+  'focus-visible:outline-[var(--color-gold)] focus-visible:outline-offset-3 px-5 py-2.5';
 
 const variants: Record<string, string> = {
   primary:
-    'bg-[var(--color-red-deep)] text-[var(--color-white)] hover:bg-[var(--color-red)] active:scale-95 disabled:opacity-50 disabled:pointer-events-none',
+    'bg-[var(--color-accent)] text-[var(--color-white)] hover:bg-[var(--color-dark-brown)] active:scale-95 disabled:opacity-50 disabled:pointer-events-none',
   outline:
-    'border border-[var(--color-navy)] text-[var(--color-navy)] hover:bg-[var(--color-navy)] hover:text-[var(--color-white)] active:scale-95 disabled:opacity-50 disabled:pointer-events-none',
+    'border border-[var(--color-espresso)] text-[var(--color-espresso)] hover:bg-[var(--color-espresso)] hover:text-[var(--color-white)] active:scale-95 disabled:opacity-50 disabled:pointer-events-none',
   ghost:
-    'text-[var(--color-navy)] hover:text-[var(--color-red-deep)] active:scale-95 disabled:opacity-50 disabled:pointer-events-none',
+    'text-[var(--color-espresso)] hover:text-[var(--color-accent)] active:scale-95 disabled:opacity-50 disabled:pointer-events-none',
 };
 
 export function Button({
@@ -77,4 +77,5 @@ export function NavButton({ to, children, className = '' }: { to: string; childr
     </NavLink>
   );
 }
+
 

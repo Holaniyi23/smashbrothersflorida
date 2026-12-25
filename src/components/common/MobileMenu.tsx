@@ -14,7 +14,7 @@ export function MobileMenu({ isOpen, onClose }: { isOpen: boolean; onClose: () =
 
   return (
     <div
-      className="fixed inset-0 z-[60] bg-[var(--color-navy)]/98 backdrop-blur-md"
+      className="fixed inset-0 z-[60] bg-[var(--color-espresso)]/98 backdrop-blur-md"
       role="dialog"
       aria-modal="true"
       aria-label="Mobile navigation"
@@ -22,7 +22,7 @@ export function MobileMenu({ isOpen, onClose }: { isOpen: boolean; onClose: () =
       <div className="absolute top-6 right-6">
         <button
           onClick={onClose}
-          className="w-10 h-10 rounded-full bg-[var(--color-red-deep)] text-[var(--color-white)] flex items-center justify-center focus-visible:outline-[var(--color-orange)] focus-visible:outline-offset-2"
+          className="w-10 h-10 rounded-full bg-[var(--color-accent)] text-[var(--color-white)] flex items-center justify-center focus-visible:outline-[var(--color-gold)] focus-visible:outline-offset-2"
           aria-label="Close menu"
         >
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -36,9 +36,7 @@ export function MobileMenu({ isOpen, onClose }: { isOpen: boolean; onClose: () =
             key={link.label}
             to={link.to}
             className={({ isActive }) =>
-              `block text-[var(--color-white)] text-3xl font-black uppercase tracking-tighter py-3 ${
-                isActive ? 'text-[var(--color-gold)]' : ''
-              }`
+              `block text-[var(--color-white)] text-xl font-[600] tracking-[0.02em] py-3 ${isActive ? 'text-[var(--color-gold)]' : ''}`
             }
             onClick={onClose}
           >
@@ -49,7 +47,7 @@ export function MobileMenu({ isOpen, onClose }: { isOpen: boolean; onClose: () =
           href="https://toast.app/r/smash-brothers-6814-mill-stream-rd/order"
           target="_blank"
           rel="noreferrer"
-          className="block text-center text-[var(--color-white)] text-3xl font-black uppercase tracking-tighter py-4 border border-[var(--color-gold)]/30 rounded-full"
+          className="block text-center text-[var(--color-white)] text-lg font-[700] tracking-[0.02em] py-3 border border-[var(--color-gold)]/30 rounded-xl bg-[var(--color-accent)]"
         >
           Order Online
         </a>

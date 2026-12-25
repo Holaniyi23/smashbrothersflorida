@@ -113,7 +113,7 @@ export function Contact() {
                     <textarea name="message" placeholder="Tell us about your event" rows={4} className="w-full px-3 py-2 rounded border border-[var(--color-dark-brown)]/30 focus:outline-none focus:ring-2 focus:ring-[var(--color-gold)]" />
                   </div>
                   <Button type="submit" variant="primary" className="w-full py-3 mt-4 text-sm font-[700] uppercase tracking-[0.15em] disabled:opacity-50 disabled:pointer-events-none" disabled={status === 'loading'}>
-                    {status === 'loading' ? 'Sendingâ€¦' : 'Send Inquiry'}
+                    {status === 'loading' ? 'Sending…' : 'Send Inquiry'}
                   </Button>
                   {status === 'success' && (
                     <p className="mt-4 text-sm text-[var(--color-accent)] font-[600]">{message || 'Thank you! Your inquiry has been sent.'}</p>
@@ -145,11 +145,12 @@ export function Contact() {
             }
           }} className="flex flex-col sm:flex-row gap-2 max-w-xs mx-auto reveal" style={{ animationDelay: '0.1s' }}>
             <input id="footer-newsletter-email" type="email" placeholder="Email Address" required className="flex-1 px-4 py-3 rounded-full bg-[var(--color-dark-brown)] border border-[var(--color-gold)]/30 text-[var(--color-cream)] placeholder-[var(--color-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--color-gold)]" />
-            <button id="footer-newsletter-btn" type="submit" className="px-6 py-3 rounded-full bg-[var(--color-accent)] text-[var(--color-white)] font-[600] hover:bg-[var(--color-dark-brown)] transition-colors">Sign Up</button>
+            <button id="footer-newsletter-btn" type="submit" className="px-7 py-3 rounded-xl bg-[var(--color-accent)] text-[var(--color-white)] font-[700] text-sm tracking-[0.08em] hover:bg-[var(--color-dark-brown)] transition-all active:scale-95 shadow-md shadow-black/20">Sign Up</button>
           </form>
         </div>
       </section>
     </div>
   );
 }
+
 

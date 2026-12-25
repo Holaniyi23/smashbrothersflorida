@@ -66,9 +66,9 @@ export function Catering() {
                 Submit the form below â€” real catering inquiries only, no fake submissions.
               </p>
               <div className="space-y-4 text-sm text-[var(--color-muted)]">
-                <p>â€¢ Name, email, phone & event details</p>
-                <p>â€¢ Date, location & guest count</p>
-                <p>â€¢ Any special requests</p>
+                <p>• Name, email, phone & event details</p>
+                <p>• Date, location & guest count</p>
+                <p>• Any special requests</p>
               </div>
             </div>
 
@@ -116,7 +116,7 @@ export function Catering() {
                     </div>
                   </div>
                   <Button type="submit" variant="primary" className="w-full py-3 mt-4 text-sm font-[700] uppercase tracking-[0.15em] disabled:opacity-50 disabled:pointer-events-none" disabled={status === 'loading'}>
-                    {status === 'loading' ? 'Sendingâ€¦' : 'Send Inquiry'}
+                    {status === 'loading' ? 'Sending…' : 'Send Inquiry'}
                   </Button>
                   {status === 'success' && (
                     <p className="mt-4 text-sm text-[var(--color-accent)] font-[600]">{message || 'Thank you! Your catering inquiry has been sent.'}</p>
@@ -133,4 +133,5 @@ export function Catering() {
     </div>
   );
 }
+
 

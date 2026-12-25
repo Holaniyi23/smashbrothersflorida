@@ -55,9 +55,9 @@ export function Footer() {
                 className="flex-1 px-4 py-3 rounded bg-[var(--color-dark-brown)] border border-[var(--color-gold)]/30 text-[var(--color-cream)] placeholder-[var(--color-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--color-gold)]"
               />
               <button
-                id="footer-newsletter-btn"
+                id="newsletter-btn"
                 type="submit"
-                className="px-6 py-3 rounded-full bg-[var(--color-accent)] text-[var(--color-white)] font-[600] hover:bg-[var(--color-dark-brown)] transition-colors"
+                className="px-7 py-3 rounded-xl bg-[var(--color-accent)] text-[var(--color-white)] font-[700] text-sm tracking-[0.08em] hover:bg-[var(--color-dark-brown)] transition-all active:scale-95 shadow-md shadow-black/20"
               >
                 Sign Up
               </button>
@@ -73,4 +73,5 @@ export function Footer() {
     </footer>
   );
 }
+
 

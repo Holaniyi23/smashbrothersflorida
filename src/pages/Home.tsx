@@ -33,7 +33,7 @@ export function Home() {
             decoding="async"
           />
         </div>
-        <div className="absolute inset-0 bg-[var(--color-espresso)]/55 z-10" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-[var(--color-espresso)]/60 to-[var(--color-espresso)]/95 z-10" />
         <div className="relative z-20 container px-4">
           <div className="max-w-2xl reveal" style={{ animationDelay: '0.1s' }}>
             <span className="eyebrow text-[var(--color-gold)] mb-4 block">Smash Brothers Florida</span>
@@ -42,18 +42,58 @@ export function Home() {
             </h1>
             <p className="body-lg text-[var(--color-cream)]/90 mb-10 max-w-lg">
               Family-owned smash burger food truck in Orlando, Florida. Handcrafted burgers, slow-cooked pulled
-              pork, crispy fries, and tots â€” made fresh to order.
+              pork, crispy fries, and tots — made fresh to order.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
-              <Button as="anchor" href="/menu" variant="primary">
+              <Button as="anchor" href="/menu" variant="outline" className="px-8 py-3.5 text-base font-[700] tracking-[0.08em] border-[var(--color-gold)] text-[var(--color-gold)] hover:bg-[var(--color-gold)] hover:text-[var(--color-espresso)]">
                 Explore the Menu
               </Button>
-              <Button as="anchor" href={TOAST_ORDER_URL} target="_blank" rel="noreferrer" variant="outline">
+              <Button as="anchor" href={TOAST_ORDER_URL} target="_blank" rel="noreferrer" variant="primary" className="px-8 py-3.5 text-base font-[700] tracking-[0.08em] shadow-lg shadow-black/30">
                 Order Online
               </Button>
-              <Button as="anchor" href="#find-truck" variant="ghost">
+              <Button as="anchor" href="#find-truck" variant="ghost" className="px-8 py-3.5 text-base font-[700] tracking-[0.08em]">
                 Find Our Truck
               </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Find Our Truck */}
+      <section id="find-truck" className="section">
+        <div className="container">
+          <div className="grid lg:grid-cols-2 gap-16 items-center">
+            <div className="reveal" style={{ animationDelay: '0.1s' }}>
+              <h2 className="heading-md text-[var(--color-espresso)] mb-5">Find Our Truck</h2>
+              <p className="body-lg mb-8">
+                Smash Brothers is a mobile food truck serving Orlando, Florida. We don't have a fixed address —
+                find us at local events and around town.
+              </p>
+              <p className="text-[var(--color-muted)] text-sm mb-8">
+                Current locations and event details are posted on our Instagram.
+              </p>
+              <a
+                href={site.instagram}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-3 px-7 py-3.5 bg-[var(--color-white)] text-[var(--color-espresso)] font-[700] text-sm tracking-[0.08em] rounded-xl hover:bg-[var(--color-gold)] hover:text-[var(--color-white)] transition-all shadow-lg shadow-black/20"
+              >
+                Follow Us on Instagram
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                </svg>
+              </a>
+            </div>
+            <div className="reveal" style={{ animationDelay: '0.3s' }}>
+              <div className="relative rope-border p-2 bg-[var(--color-espresso)]">
+                <img
+                  src="/assets/home-photo.jpg"
+                  alt="Official Smash Brothers food truck photo"
+                  className="w-full h-[500px] object-cover rounded-lg shadow-2xl"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
             </div>
           </div>
         </div>
@@ -288,9 +328,14 @@ export function Home() {
                 className="reveal p-8 rounded border border-[var(--color-gold)]/20 bg-[var(--color-espresso)]/40"
                 style={{ animationDelay: `${0.2 + testimonials.indexOf(t) * 0.1}s` }}
               >
-                <span className="text-[var(--color-gold)] text-5xl mb-4 block leading-none">â€œ</span>
+                <div className="flex items-center gap-1 mb-3 text-xs text-[var(--color-gold)] font-[700]">
+                  {['★','★','★','★','★'].map((star, i) => (
+                    <span key={i}>{star}</span>
+                  ))}
+                </div>
+                <span className="text-[var(--color-gold)] text-5xl mb-4 block leading-none">“</span>
                 <p className="text-lg leading-relaxed mb-4">{t.quote}</p>
-                <cite className="font-[700] text-[var(--color-gold)] text-sm uppercase tracking-[0.1em]">â€” {t.author}</cite>
+                <cite className="font-[700] text-[var(--color-gold)] text-sm tracking-[0.1em]">— {t.author}</cite>
               </blockquote>
             ))}
           </div>
@@ -352,12 +397,17 @@ export function Home() {
             Current locations and event details are posted on our Instagram. Follow us to find today's spot.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center reveal" style={{ animationDelay: '0.4s' }}>
-            <Button as="anchor" href={TOAST_ORDER_URL} target="_blank" rel="noreferrer" variant="primary">Order Online</Button>
-            <Button as="anchor" href={site.instagram} target="_blank" rel="noreferrer" variant="outline">Follow on Instagram</Button>
+            <Button as="anchor" href={TOAST_ORDER_URL} target="_blank" rel="noreferrer" variant="primary" className="px-8 py-3.5 text-base font-[700] tracking-[0.08em] shadow-lg shadow-black/30">
+              Order Online
+            </Button>
+            <Button as="anchor" href={site.instagram} target="_blank" rel="noreferrer" variant="outline" className="px-8 py-3.5 text-base font-[700] tracking-[0.08em] shadow-lg shadow-black/30">
+              Follow on Instagram
+            </Button>
           </div>
         </div>
       </section>
     </div>
   );
 }
+
 
