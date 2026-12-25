@@ -1,39 +1,8 @@
 ﻿import { useEffect, useState } from 'react';
-import { menuCategories } from '../constants/menu';
-import { photos } from '../constants/photos';
+import { menuCategories, menuImages } from '../constants/menu';
 import { Button } from '../components/common/Button';
 
 const TOAST_ORDER_URL = 'https://toast.app/r/smash-brothers-6814-mill-stream-rd/order';
-
-const itemImageMap: Record<string, string> = {
-  'Single w/ Cheese': photos.smashBurger,
-  'Double w/ Cheese': photos.doubleBurger,
-  'Triple w/ Cheese': photos.smashBurger,
-  'Swamp Burger': photos.swampBurger,
-  'Honey Glazed Jalapeno, Bacon, & Onion Burger': photos.doubleBurger,
-  'Smashed Cuban': photos.smashBurger,
-  'BBQ Cheddar Burger': photos.swampBurger,
-  'Pork Sandwich': photos.smashBurger,
-  'Big Cheesy Pig Bowl': photos.doubleBurger,
-  'Fry or Tot Bowl': photos.loadedFries,
-  'B.L.T.': photos.smashBurger,
-  'Fries': photos.loadedFries,
-  'Tots': photos.tots,
-  'Onion Rings': photos.tots,
-  'Loaded Fries': photos.loadedFries,
-  'Loaded Tots': photos.tots,
-  'Pretzels W/ Beer Cheese': photos.loadedFries,
-  'Drinks': photos.briocheBun,
-  'Side & Drink': photos.loadedFries,
-  'Loaded Side & Drink': photos.loadedFries,
-};
-
-function getItemImage(name: string, category: string): string {
-  if (itemImageMap[name]) return itemImageMap[name];
-  if (category === 'DRINKS') return photos.briocheBun;
-  if (category === 'SIDES') return photos.loadedFries;
-  return photos.smashBurger;
-}
 
 export function Menu() {
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
@@ -118,7 +87,7 @@ export function Menu() {
                     <div className="relative p-0 overflow-hidden">
                       <div className="aspect-[4/5] overflow-hidden bg-[var(--color-dark-brown)]">
                         <img
-                          src={getItemImage(item.name, cat.title)}
+                          src={menuImages[item.name]}
                           alt={`Supporting photography: ${item.name}`}
                           className="w-full h-full object-cover"
                           loading="lazy"
@@ -130,12 +99,12 @@ export function Menu() {
                       </span>
                     </div>
                     <div className="p-6 pt-4">
-                      <h3 className="text-xl font-[700] text-[var(--color-espresso)] mb-2">{item.name}</h3>
+                      <h3 className="text-xl font-[700] text-[var(--color-cream)] mb-2">{item.name}</h3>
                       {item.description && (
-                        <p className="text-sm text-[var(--color-muted)] leading-relaxed mb-4">{item.description}</p>
+                        <p className="text-sm text-[#D8C9B9] leading-relaxed mb-4">{item.description}</p>
                       )}
-                      <Button as="anchor" href={TOAST_ORDER_URL} target="_blank" rel="noreferrer" variant="ghost" className="text-[12px] px-4 py-2 uppercase tracking-[0.15em]">
-                        Order â†’
+                      <Button as="anchor" href={TOAST_ORDER_URL} target="_blank" rel="noreferrer" variant="primary" className="text-[12px] px-4 py-2 uppercase tracking-[0.15em] shadow-md shadow-black/30">
+                        Order →
                       </Button>
                     </div>
                   </div>
@@ -155,5 +124,4 @@ export function Menu() {
     </div>
   );
 }
-
 

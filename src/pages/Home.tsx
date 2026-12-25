@@ -1,6 +1,7 @@
 ﻿import { useEffect } from 'react';
 import { site, testimonials } from '../constants/content';
 import { photos } from '../constants/photos';
+import { menuCategories, menuImages } from '../constants/menu';
 import { Button } from '../components/common/Button';
 
 const TOAST_ORDER_URL = 'https://toast.app/r/smash-brothers-6814-mill-stream-rd/order';
@@ -143,53 +144,43 @@ export function Home() {
           </div>
           <div className="grid gap-8 lg:grid-cols-3">
             {[
-              {
-                name: 'Single w/ Cheese',
-                price: '$10.00',
-                desc: 'Add ons: Lettuce, Tomato, Onion, Bacon, Pickles, & Burger Sauce.',
-                img: photos.smashBurger,
-              },
-              {
-                name: 'Double w/ Cheese',
-                price: '$13.00',
-                desc: 'Add ons: Lettuce, Tomato, Onion, Bacon, Pickles, & Burger Sauce.',
-                img: photos.doubleBurger,
-              },
-              {
-                name: 'Swamp Burger',
-                price: '$17.00',
-                desc: 'Grilled Jalapeno, Pepper Jack Cheese, Bacon, Cream Cheese, & Burger Sauce.',
-                img: photos.swampBurger,
-              },
-            ].map((item) => (
-              <div
-                key={item.name}
-                className="reveal rope-border p-1 bg-[var(--color-espresso)]"
-                style={{ animationDelay: `${0.2 + 0.1 * [item.name].length / 10}s` }}
-              >
-                <div className="relative p-0 overflow-hidden">
-                  <div className="aspect-[4/5] overflow-hidden bg-[var(--color-dark-brown)]">
-                    <img
-                      src={item.img}
-                      alt={`Supporting photography: ${item.name}`}
-                      className="w-full h-full object-cover"
-                      loading="lazy"
-                      decoding="async"
-                    />
+              'Single w/ Cheese',
+              'Double w/ Cheese',
+              'Swamp Burger',
+            ].map((name) => {
+              const item = menuCategories[0].items.find((i) => i.name === name)!;
+              return (
+                <div
+                  key={name}
+                  className="reveal rope-border p-1 bg-[var(--color-espresso)]"
+                  style={{ animationDelay: `${0.2 + 0.1 * [name].length / 10}s` }}
+                >
+                  <div className="relative p-0 overflow-hidden">
+                    <div className="aspect-[4/5] overflow-hidden bg-[var(--color-dark-brown)]">
+                      <img
+                        src={menuImages[name]}
+                        alt={`Supporting photography: ${name}`}
+                        className="w-full h-full object-cover"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </div>
+                    <span className="absolute top-4 left-4 z-10 px-3 py-1 rounded bg-[var(--color-accent)] text-[var(--color-white)] text-xs font-[800] uppercase tracking-[0.1em]">
+                      {item.price}
+                    </span>
                   </div>
-                  <span className="absolute top-4 left-4 z-10 px-3 py-1 rounded bg-[var(--color-accent)] text-[var(--color-white)] text-xs font-[800] uppercase tracking-[0.1em]">
-                    {item.price}
-                  </span>
+                  <div className="p-6 pt-4">
+                    <h3 className="text-xl font-[700] text-[var(--color-cream)] mb-2">{item.name}</h3>
+                    {item.description && (
+                      <p className="text-sm text-[var(--color-cream)]/70 leading-relaxed mb-4">{item.description}</p>
+                    )}
+                    <Button as="anchor" href={TOAST_ORDER_URL} target="_blank" rel="noreferrer" variant="primary" className="text-[12px] px-4 py-2 uppercase tracking-[0.15em] shadow-md shadow-black/30">
+                      Order →
+                    </Button>
+                  </div>
                 </div>
-                <div className="p-6 pt-4">
-                  <h3 className="text-xl font-[700] text-[var(--color-cream)] mb-2">{item.name}</h3>
-                  <p className="text-sm text-[var(--color-cream)]/70 leading-relaxed mb-4">{item.desc}</p>
-                  <Button as="anchor" href={TOAST_ORDER_URL} target="_blank" rel="noreferrer" variant="ghost" className="text-[12px] px-4 py-2 uppercase tracking-[0.15em]">
-                    Order â†’
-                  </Button>
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
           <div className="text-center mt-12 reveal" style={{ animationDelay: '0.5s' }}>
             <p className="text-[var(--color-cream)]/70">Full menu available online.</p>
@@ -409,5 +400,6 @@ export function Home() {
     </div>
   );
 }
+
 
 
