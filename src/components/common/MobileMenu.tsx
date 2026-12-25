@@ -1,4 +1,4 @@
-import { NavLink } from 'react-router-dom';
+﻿import { NavLink } from 'react-router-dom';
 
 const mobileLinks = [
   { label: 'Home', to: '/' },
@@ -57,3 +57,4 @@ export function MobileMenu({ isOpen, onClose }: { isOpen: boolean; onClose: () =
     </div>
   );
 }
+

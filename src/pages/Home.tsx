@@ -1,7 +1,7 @@
-import { useEffect } from 'react';
-import { site, home, testimonials, pressRelease } from '../constants/content';
+﻿import { useEffect } from 'react';
+import { site, testimonials } from '../constants/content';
+import { photos } from '../constants/photos';
 import { Button } from '../components/common/Button';
-import { Marquee } from '../components/common/Marquee';
 
 const TOAST_ORDER_URL = 'https://toast.app/r/smash-brothers-6814-mill-stream-rd/order';
 
@@ -11,9 +11,7 @@ export function Home() {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-          }
+          if (entry.isIntersecting) entry.target.classList.add('visible');
         });
       },
       { threshold: 0.1 }
@@ -24,179 +22,342 @@ export function Home() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <Marquee text={home.marquee} />
-
       {/* Hero */}
-      <section className="relative min-h-[85vh] flex items-center justify-center overflow-hidden bg-[var(--color-navy)]">
+      <section className="relative section-lg bg-[var(--color-espresso)] overflow-hidden">
         <div className="absolute inset-0 z-0">
           <img
-            src="/src/assets/home-photo.jpg"
-            alt="Smash Brothers smash burger food truck"
-            className="w-full h-full object-cover"
+            src={photos.heroBurger}
+            alt="Supporting photography: a juicy double smash burger with melted cheese on a toasted bun"
+            className="w-full h-full object-cover object-center opacity-70"
             loading="eager"
+            decoding="async"
           />
         </div>
-        <div className="absolute inset-0 bg-[var(--color-navy)]/55 z-10" />
-        <div className="relative z-20 px-4 max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-8 h-full">
-          <div className="lg:w-1/2 text-center lg:text-left reveal">
-            <span className="inline-block mb-3 px-3 py-1 rounded-full bg-[var(--color-red-deep)] text-[var(--color-white)] text-[var(--font-body)] text-xs font-bold uppercase tracking-widest">Now Serving Orlando</span>
-            <h1 className="heading-md text-[var(--color-white)] mb-6 leading-none">{home.heroTitle}</h1>
-            <p className="body-lg mb-8 max-w-lg mx-auto lg:mx-0">
-              Handcrafted smash burgers, slow-cooked pulled pork, crispy fries and tots — made fresh
-              to order from a family-owned truck you can't miss.
+        <div className="absolute inset-0 bg-[var(--color-espresso)]/55 z-10" />
+        <div className="relative z-20 container px-4">
+          <div className="max-w-2xl reveal" style={{ animationDelay: '0.1s' }}>
+            <span className="eyebrow text-[var(--color-gold)] mb-4 block">Smash Brothers Florida</span>
+            <h1 className="heading-lg text-[var(--color-cream)] mb-6 leading-tight">
+              A little messy. A lot delicious.
+            </h1>
+            <p className="body-lg text-[var(--color-cream)]/90 mb-10 max-w-lg">
+              Family-owned smash burger food truck in Orlando, Florida. Handcrafted burgers, slow-cooked pulled
+              pork, crispy fries, and tots â€” made fresh to order.
             </p>
-            <div className="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
+            <div className="flex flex-col sm:flex-row gap-4">
               <Button as="anchor" href="/menu" variant="primary">
-                Explore Our Menu
+                Explore the Menu
               </Button>
-              <Button as="anchor" href="#find-truck" variant="outline">
+              <Button as="anchor" href={TOAST_ORDER_URL} target="_blank" rel="noreferrer" variant="outline">
+                Order Online
+              </Button>
+              <Button as="anchor" href="#find-truck" variant="ghost">
                 Find Our Truck
               </Button>
             </div>
           </div>
-          <div className="lg:w-1/2 flex justify-center reveal" style={{ animationDelay: '0.2s' }}>
-            <div className="rope-border inline-block p-1 bg-[var(--color-red-deep)]">
-              <div className="relative p-8 md:p-16 bg-[var(--color-white)] text-[var(--color-navy)]">
-                <span className="block text-[var(--color-red-deep)] font-black text-xs uppercase tracking-widest mb-2">Order Online</span>
-                <a
-                  href={TOAST_ORDER_URL}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="block w-full py-4 rounded-full bg-[var(--color-navy)] text-[var(--color-white)] font-black text-center uppercase tracking-tighter text-lg hover:bg-[var(--color-red)] transition-colors"
-                >
-                  Order Online →
-                </a>
-                <p className="mt-4 text-[var(--color-muted)] text-sm leading-relaxed">
-                  Official ordering via Toast. Pickup available at the truck.
-                </p>
+        </div>
+      </section>
+
+      {/* Brand introduction */}
+      <section id="brand-intro" className="section">
+        <div className="container">
+          <div className="grid lg:grid-cols-2 gap-16 items-center">
+            <div className="reveal" style={{ animationDelay: '0.1s' }}>
+              <h2 className="heading-md text-[var(--color-espresso)] mb-5">More than a food truck.</h2>
+              <p className="body-lg mb-6">
+                Smash Brothers Florida is a family-operated mobile food truck serving up delicious smash burgers,
+                mouth-watering pulled pork, crispy tots, fries, and all the fixings. Built on a dream and a second
+                chance, every burger is crafted with care right here in Orlando.
+              </p>
+              <p className="body-lg mb-8">
+                We're passionate about serving the community and giving back â€” providing second chances and
+                opportunities for growth.
+              </p>
+              <div className="flex gap-4">
+                <Button as="anchor" href="/menu" variant="outline">View Menu</Button>
+                <Button as="anchor" href="/catering" variant="ghost">Book Catering</Button>
+              </div>
+            </div>
+            <div className="reveal" style={{ animationDelay: '0.3s' }}>
+              <div className="relative rope-border p-2 bg-[var(--color-espresso)]">
+                <img
+                  src="/assets/about-photo.jpg"
+                  alt="Official Smash Brothers family team photo"
+                  className="w-full h-[500px] object-cover rounded-lg"
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Featured Menu */}
-      <section id="featured-menu" className="section-lg bg-[var(--color-cream)]">
+      {/* Signature burger showcase */}
+      <section id="signature" className="section bg-[var(--color-dark-brown)] text-[var(--color-cream)]">
         <div className="container">
-          <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
-            <div className="reveal">
-              <h2 className="heading-sm text-[var(--color-navy)] mb-3">Featured Menu</h2>
-              <p className="text-[var(--color-muted)]">Handcrafted daily. See the full menu.</p>
-            </div>
-            <Button as="anchor" href="/menu" variant="outline" className="reveal" style={{ animationDelay: '0.1s' }}>
-              View Full Menu
-            </Button>
+          <div className="text-center mb-16 reveal" style={{ animationDelay: '0.1s' }}>
+            <h2 className="heading-md mb-4">Signature Burgers</h2>
+            <p className="text-[var(--color-cream)]/80">Handcrafted daily, smashed fresh.</p>
           </div>
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-8 lg:grid-cols-3">
             {[
-              { name: 'Smash Burger', price: '$10.00', desc: 'Single w/ Cheese', img: '/src/assets/home-photo.jpg' },
-              { name: 'Double Smash', price: '$13.00', desc: 'Double w/ Cheese', img: '/src/assets/home-photo.jpg' },
-              { name: 'Swamp Burger', price: '$17.00', desc: 'Jalapeno, Pepper Jack, Bacon', img: '/src/assets/home-photo.jpg' },
-            ].map((item, i) => (
-              <div key={item.name} className="reveal rope-border p-1 bg-[var(--color-navy)]" style={{ animationDelay: `${0.2 + i * 0.1}s` }}>
-                <div className="relative group p-6 bg-[var(--color-white)]">
-                  <img src={item.img} alt={`${item.name} placeholder — real photo pending`} className="w-full h-40 object-cover rounded-lg mb-4 group-hover:scale-105 transition-transform duration-300" loading="lazy" />
-                  <h3 className="text-xl font-black text-[var(--color-navy)] mb-1">{item.name}</h3>
-                  <p className="text-sm text-[var(--color-muted)] mb-2">{item.desc}</p>
-                  <span className="text-[var(--color-red-deep)] font-black">{item.price}</span>
+              {
+                name: 'Single w/ Cheese',
+                price: '$10.00',
+                desc: 'Add ons: Lettuce, Tomato, Onion, Bacon, Pickles, & Burger Sauce.',
+                img: photos.smashBurger,
+              },
+              {
+                name: 'Double w/ Cheese',
+                price: '$13.00',
+                desc: 'Add ons: Lettuce, Tomato, Onion, Bacon, Pickles, & Burger Sauce.',
+                img: photos.doubleBurger,
+              },
+              {
+                name: 'Swamp Burger',
+                price: '$17.00',
+                desc: 'Grilled Jalapeno, Pepper Jack Cheese, Bacon, Cream Cheese, & Burger Sauce.',
+                img: photos.swampBurger,
+              },
+            ].map((item) => (
+              <div
+                key={item.name}
+                className="reveal rope-border p-1 bg-[var(--color-espresso)]"
+                style={{ animationDelay: `${0.2 + 0.1 * [item.name].length / 10}s` }}
+              >
+                <div className="relative p-0 overflow-hidden">
+                  <div className="aspect-[4/5] overflow-hidden bg-[var(--color-dark-brown)]">
+                    <img
+                      src={item.img}
+                      alt={`Supporting photography: ${item.name}`}
+                      className="w-full h-full object-cover"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                  <span className="absolute top-4 left-4 z-10 px-3 py-1 rounded bg-[var(--color-accent)] text-[var(--color-white)] text-xs font-[800] uppercase tracking-[0.1em]">
+                    {item.price}
+                  </span>
+                </div>
+                <div className="p-6 pt-4">
+                  <h3 className="text-xl font-[700] text-[var(--color-cream)] mb-2">{item.name}</h3>
+                  <p className="text-sm text-[var(--color-cream)]/70 leading-relaxed mb-4">{item.desc}</p>
+                  <Button as="anchor" href={TOAST_ORDER_URL} target="_blank" rel="noreferrer" variant="ghost" className="text-[12px] px-4 py-2 uppercase tracking-[0.15em]">
+                    Order â†’
+                  </Button>
                 </div>
               </div>
             ))}
           </div>
+          <div className="text-center mt-12 reveal" style={{ animationDelay: '0.5s' }}>
+            <p className="text-[var(--color-cream)]/70">Full menu available online.</p>
+            <Button as="anchor" href="/menu" variant="outline" className="mt-4">View Full Menu</Button>
+          </div>
         </div>
       </section>
 
-      {/* Find Our Truck */}
-      <section id="find-truck" className="section">
+      {/* Food experience */}
+      <section id="food-experience" className="section">
         <div className="container">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div className="reveal">
-              <h2 className="heading-sm text-[var(--color-navy)] mb-4">Find Our Truck</h2>
+          <div className="grid lg:grid-cols-2 gap-16 items-center">
+            <div className="reveal order-2 lg:order-1" style={{ animationDelay: '0.1s' }}>
+              <div className="rope-border inline-block p-1 bg-[var(--color-accent)] mb-6">
+                <span className="block px-4 py-2 bg-[var(--color-cream)] text-[var(--color-espresso)] font-[800] text-xs uppercase tracking-[0.1em]">The Craft</span>
+              </div>
+              <h2 className="heading-md text-[var(--color-espresso)] mb-5">Made on the flat-top.</h2>
+              <p className="body-lg mb-8">
+                Every smash burger starts with fresh beef pressed hard on a hot flat-top grill. Crispy edges,
+                melted cheddar, toasted brioche â€” built to order and served fresh off the truck.
+              </p>
+              <ul className="space-y-3">
+                <li className="flex items-start gap-3 text-[var(--color-muted)]">
+                  <svg className="w-5 h-5 flex-shrink-0 text-[var(--color-accent)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  Freshly smashed patties
+                </li>
+                <li className="flex items-start gap-3 text-[var(--color-muted)]">
+                  <svg className="w-5 h-5 flex-shrink-0 text-[var(--color-accent)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  Melted American & cheddar
+                </li>
+                <li className="flex items-start gap-3 text-[var(--color-muted)]">
+                  <svg className="w-5 h-5 flex-shrink-0 text-[var(--color-accent)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  Toasted brioche buns
+                </li>
+              </ul>
+            </div>
+            <div className="reveal order-1 lg:order-2" style={{ animationDelay: '0.3s' }}>
+              <div className="relative rope-border p-2 bg-[var(--color-espresso)]">
+                <img
+                  src={photos.grillPatty}
+                  alt="Supporting photography: beef patty sizzling on a flat-top grill"
+                  className="w-full h-[500px] object-cover rounded-lg shadow-2xl"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Catering & events */}
+      <section id="catering-home" className="section section-dark">
+        <div className="container">
+          <div className="grid lg:grid-cols-2 gap-16 items-center">
+            <div className="reveal" style={{ animationDelay: '0.1s' }}>
+              <div className="rope-border inline-block p-1 bg-[var(--color-accent)] mb-6">
+                <span className="block px-4 py-2 bg-[var(--color-cream)] text-[var(--color-espresso)] font-[800] text-xs uppercase tracking-[0.1em]">Events</span>
+              </div>
+              <h2 className="heading-md mb-5">Catering & Private Events</h2>
+              <p className="body-lg mb-8">
+                Weddings, corporate events, birthdays, and community gatherings. Let Smash Brothers bring the smash
+                to your next occasion. We do catering and private or corporate events â€” making any occasion special
+                and delicious.
+              </p>
+              <Button as="anchor" href="/catering" variant="primary">Request Catering</Button>
+            </div>
+            <div className="reveal" style={{ animationDelay: '0.3s' }}>
+              <div className="relative rope-border p-2 bg-[var(--color-cream)]">
+                <img
+                  src={photos.eventTable}
+                  alt="Supporting photography: catering spread at an outdoor event"
+                  className="w-full h-[500px] object-cover rounded-lg shadow-2xl"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Brand story */}
+      <section id="brand-story" className="section">
+        <div className="container">
+          <div className="grid lg:grid-cols-2 gap-16 items-center">
+            <div className="reveal" style={{ animationDelay: '0.1s' }}>
+              <div className="relative rope-border p-2 bg-[var(--color-espresso)]">
+                <img
+                  src="/assets/about-photo.jpg"
+                  alt="Official Smash Brothers family team photo"
+                  className="w-full h-[500px] object-cover rounded-lg shadow-2xl"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            </div>
+            <div className="reveal" style={{ animationDelay: '0.3s' }}>
+              <h2 className="heading-md text-[var(--color-espresso)] mb-5">It was all a dream.</h2>
               <p className="body-lg mb-6">
-                Smash Brothers is a mobile food truck serving Orlando, Florida. We don't have a fixed
-                address — find us at local events and around town.
+                Smash Brothers Florida is owned and operated by father &amp; son, Marcus and Robert Herrington,
+                bringing over 70 years of culinary experience to your neighborhood.
               </p>
-              <p className="text-[var(--color-muted)] text-sm mb-6">
-                Current locations and event details are posted on our Instagram.
+              <p className="body-lg mb-8">
+                Marcus, a former ACF Central Florida Chef of the Year, alongside Robert's passion and second chance,
+                make Smash Brothers more than a food truck â€” it's a family dream come true.
               </p>
-              <a href={site.instagram} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-[var(--color-red-deep)] font-black text-lg uppercase tracking-wider hover:underline">
-                View on Instagram
+              <a href="/about" className="inline-flex items-center gap-2 text-[var(--color-accent)] font-[700] text-sm uppercase tracking-[0.15em] hover:underline">
+                Read the full story
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                 </svg>
               </a>
             </div>
-            <div className="reveal" style={{ animationDelay: '0.2s' }}>
-              <div className="rope-border p-2 bg-[var(--color-navy)]">
-                <div className="p-8 md:p-16 bg-[var(--color-white)] text-[var(--color-navy)] text-center">
-                  <h3 className="font-black text-2xl mb-2 uppercase">Orlando, FL</h3>
-                  <p className="text-[var(--color-muted)] mb-6">Mobile food truck — check Instagram for today's spot.</p>
-                  <a href={`https://www.instagram.com/${site.instagram.split('/').pop()}`} target="_blank" rel="noreferrer" className="block px-6 py-3 rounded-full bg-[var(--color-red-deep)] text-[var(--color-white)] font-black uppercase tracking-wider">Follow for Locations</a>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
       </section>
 
-      {/* Catering */}
-      <section className="section bg-[var(--color-navy)] text-[var(--color-white)]">
-        <div className="container text-center">
-          <h2 className="heading-sm mb-6 reveal">Catering & Private Events</h2>
-          <p className="body-lg mx-auto max-w-2xl mb-10 reveal">
-            Weddings, corporate events, birthdays, and community gatherings. Let Smash Brothers bring
-            the smash to your next occasion.
-          </p>
-          <Button as="anchor" href="/catering" variant="primary" className="reveal" style={{ animationDelay: '0.1s' }}>
-            Request Catering
-          </Button>
-        </div>
-      </section>
-
-      {/* Customer Reviews */}
-      <section id="reviews" className="section bg-[var(--color-cream)]">
+      {/* Customer reviews */}
+      <section id="reviews" className="section bg-[var(--color-dark-brown)] text-[var(--color-cream)]">
         <div className="container">
-          <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
-            <div className="reveal">
-              <h2 className="heading-sm text-[var(--color-navy)] mb-4">What People Are Saying</h2>
-              <p className="text-[var(--color-muted)]">Real love from real customers.</p>
-            </div>
-            <Button as="anchor" href="/contact" variant="outline" className="reveal" style={{ animationDelay: '0.1s' }}>
-              Share Your Review
-            </Button>
+          <div className="text-center mb-14 reveal" style={{ animationDelay: '0.1s' }}>
+            <h2 className="heading-md mb-4">What People Are Saying</h2>
+            <p className="text-[var(--color-cream)]/80">Real love from real customers.</p>
           </div>
-          <div className="grid gap-8 lg:grid-cols-4">
-            {testimonials.map((t, i) => (
-              <blockquote key={t.author} className="reveal p-8 rounded border border-[var(--color-navy)]/20 bg-white" style={{ animationDelay: `${0.15 + i * 0.1}s` }}>
-                <span className="text-[var(--color-gold)] text-4xl mb-2 block">“</span>
-                <p className="text-lg italic text-[var(--color-navy)] leading-relaxed mb-4">{t.quote}</p>
-                <cite className="font-black text-[var(--color-red-deep)] uppercase tracking-wider text-sm">— {t.author}</cite>
+          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 max-w-5xl mx-auto">
+            {testimonials.map((t) => (
+              <blockquote
+                key={t.author}
+                className="reveal p-8 rounded border border-[var(--color-gold)]/20 bg-[var(--color-espresso)]/40"
+                style={{ animationDelay: `${0.2 + testimonials.indexOf(t) * 0.1}s` }}
+              >
+                <span className="text-[var(--color-gold)] text-5xl mb-4 block leading-none">â€œ</span>
+                <p className="text-lg leading-relaxed mb-4">{t.quote}</p>
+                <cite className="font-[700] text-[var(--color-gold)] text-sm uppercase tracking-[0.1em]">â€” {t.author}</cite>
               </blockquote>
             ))}
           </div>
         </div>
       </section>
 
-      {/* About Preview */}
-      <section className="section">
+      {/* Food gallery */}
+      <section id="gallery" className="section">
         <div className="container">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div className="reveal">
-              <img src="/src/assets/about-photo.jpg" alt="Smash Brothers family team" className="w-full h-[400px] object-cover rounded-lg shadow-lg" loading="lazy" />
+          <div className="flex flex-col md:flex-row justify-between items-end mb-14 gap-6 reveal" style={{ animationDelay: '0.1s' }}>
+            <div>
+              <h2 className="heading-md text-[var(--color-espresso)] mb-3">Food Gallery</h2>
+              <p className="text-[var(--color-muted)]">Follow us for today's location.</p>
             </div>
-            <div className="reveal flex flex-col justify-center" style={{ animationDelay: '0.2s' }}>
-              <h2 className="heading-sm text-[var(--color-navy)] mb-4">{home.aboutPreviewHeading}</h2>
-              <h3 className="text-xl font-black text-[var(--color-navy)] mb-4">{pressRelease.title}</h3>
-              <p className="text-sm uppercase tracking-wider text-[var(--color-red-deep)] font-semibold mb-6">{pressRelease.date}</p>
-              <div className="space-y-4 text-[var(--color-muted)] leading-relaxed">
-                {pressRelease.body.map((p) => (
-                  <p key={p}>{p}</p>
-                ))}
+            <a href={site.instagram} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-[var(--color-accent)] font-[700] text-sm uppercase tracking-[0.15em] hover:underline">
+              View Instagram
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+          <div className="grid gap-4 lg:gap-6 grid-cols-2 lg:grid-cols-4">
+            {[
+              { img: photos.gallery1, alt: 'Supporting photography: smash burger close-up', className: 'lg:col-span-2' },
+              { img: photos.gallery2, alt: 'Supporting photography: loaded fries', className: '' },
+              { img: photos.gallery3, alt: 'Supporting photography: double smash burger', className: '' },
+              { img: photos.gallery4, alt: 'Supporting photography: tater tots', className: '' },
+              { img: photos.gallery5, alt: 'Supporting photography: grill prep', className: '' },
+              { img: photos.gallery6, alt: 'Supporting photography: melted cheese', className: '' },
+            ].map((item, i) => (
+              <div
+                key={i}
+                className={`relative overflow-hidden rounded-lg reveal ${item.className}`}
+                style={{ animationDelay: `${0.15 + i * 0.05}s` }}
+              >
+                <img
+                  src={item.img}
+                  alt={item.alt}
+                  className="w-full h-full object-cover"
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
-            </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Final CTA */}
+      <section className="section section-dark text-center">
+        <div className="container">
+          <div className="relative rope-border inline-block p-2 mb-8 reveal" style={{ animationDelay: '0.1s' }}>
+            <span className="block px-4 py-2 bg-[var(--color-gold)] text-[var(--color-espresso)] font-[800] text-xs uppercase tracking-[0.1em]">Ready to eat?</span>
+          </div>
+          <h2 className="heading-lg mb-6 reveal" style={{ animationDelay: '0.2s' }}>
+            Find us at the truck.
+          </h2>
+          <p className="body-lg text-[var(--color-cream)]/80 max-w-2xl mx-auto mb-10 reveal" style={{ animationDelay: '0.3s' }}>
+            Current locations and event details are posted on our Instagram. Follow us to find today's spot.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center reveal" style={{ animationDelay: '0.4s' }}>
+            <Button as="anchor" href={TOAST_ORDER_URL} target="_blank" rel="noreferrer" variant="primary">Order Online</Button>
+            <Button as="anchor" href={site.instagram} target="_blank" rel="noreferrer" variant="outline">Follow on Instagram</Button>
           </div>
         </div>
       </section>
     </div>
   );
 }
+

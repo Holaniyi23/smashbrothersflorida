@@ -1,4 +1,4 @@
-import { NavLink } from 'react-router-dom';
+﻿import { NavLink } from 'react-router-dom';
 
 type ButtonBaseProps = {
   children: React.ReactNode;
@@ -77,3 +77,4 @@ export function NavButton({ to, children, className = '' }: { to: string; childr
     </NavLink>
   );
 }
+

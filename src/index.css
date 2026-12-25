@@ -1,36 +1,36 @@
-﻿@import url("https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Work+Sans:wght@400;500;600;700&display=swap");
+﻿@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap");
 @import "tailwindcss";
 
 /* Design tokens — Smash Brothers Florida */
 :root {
-  --color-navy: #1A1B41;
-  --color-red: #DA4F2E;
-  --color-red-deep: #B83D20;
-  --color-orange: #E38B3B;
-  --color-gold: #EBC080;
-  --color-green: #6E954B;
-  --color-cream: #F3F1EB;
-  --color-white: #ffffff;
-  --color-black: #000000;
+  /* Palette */
+  --color-espresso: #17110E;
+  --color-dark-brown: #332018;
+  --color-cream: #F5EBDD;
+  --color-burnt-orange: #C64B26;
+  --color-gold: #E6A83C;
+  --color-white: #FFFFFF;
 
+  /* Roles */
   --color-bg: var(--color-cream);
   --color-surface: var(--color-white);
-  --color-text: var(--color-navy);
-  --color-muted: #4a4b6a;
-  --color-accent: var(--color-red-deep);
+  --color-text: var(--color-espresso);
+  --color-muted: #5a4a40;
+  --color-accent: var(--color-burnt-orange);
   --color-accent-contrast: var(--color-white);
+  --color-section-dark: var(--color-espresso);
+  --color-section-dark-text: var(--color-cream);
 
-  --font-display: "Alfa Slab One", serif;
-  --font-body: "Work Sans", sans-serif;
+  --font-primary: "Manrope", sans-serif;
 
   --rope: repeating-linear-gradient(
     45deg,
-    var(--color-navy),
-    var(--color-navy) 2px,
+    var(--color-espresso),
+    var(--color-espresso) 2px,
     transparent 2px,
     transparent 4px
   );
-  --ribbon-shadow: 0 4px 0 var(--color-red-deep);
+  --ribbon-shadow: 0 4px 0 var(--color-dark-brown);
 }
 
 html {
@@ -41,45 +41,59 @@ body {
   margin: 0;
   background-color: var(--color-bg);
   color: var(--color-text);
-  font-family: var(--font-body);
+  font-family: var(--font-primary);
   font-size: 16px;
-  line-height: 1.6;
+  line-height: 1.7;
   -webkit-font-smoothing: antialiased;
 }
 
 /* Typography */
 .display {
-  font-family: var(--font-display);
+  font-family: var(--font-primary);
+  font-weight: 800;
   letter-spacing: -0.02em;
-  text-transform: uppercase;
-}
-
-.heading-sm {
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 5vw, 3.5rem);
-  line-height: 1.05;
-  letter-spacing: -0.01em;
-  text-transform: uppercase;
-}
-
-.heading-md {
-  font-family: var(--font-display);
-  font-size: clamp(2.5rem, 6vw, 4.5rem);
-  line-height: 1;
-  letter-spacing: -0.02em;
-  text-transform: uppercase;
 }
 
 .heading-lg {
-  font-family: var(--font-display);
-  font-size: clamp(3.5rem, 9vw, 6rem);
-  line-height: 0.95;
+  font-family: var(--font-primary);
+  font-weight: 800;
+  font-size: clamp(3rem, 8vw, 5.5rem);
+  line-height: 1.05;
   letter-spacing: -0.03em;
+}
+
+.heading-md {
+  font-family: var(--font-primary);
+  font-weight: 700;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.heading-sm {
+  font-family: var(--font-primary);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.eyebrow {
+  font-family: var(--font-primary);
+  font-weight: 700;
+  font-size: 0.875rem;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
 }
 
 .body-lg {
   font-size: 1.125rem;
+  line-height: 1.8;
+  color: var(--color-muted);
+}
+
+.body {
+  font-size: 1rem;
   line-height: 1.7;
   color: var(--color-muted);
 }
@@ -101,20 +115,17 @@ body {
   pointer-events: none;
 }
 
-/* Ribbon banner */
-.ribbon {
-  display: inline-block;
-  padding: 0.5rem 1.25rem;
-  background: var(--color-red-deep);
-  color: var(--color-white);
-  font-family: var(--font-display);
-  font-size: 0.875rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  box-shadow: var(--ribbon-shadow);
+/* Section reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
-/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -122,37 +133,15 @@ body {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-}
-
-/* Section reveal */
-.reveal {
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
-}
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Marquee */
-.marquee-track {
-  display: inline-flex;
-  gap: 2rem;
-  will-change: transform;
-}
-.marquee-item {
-  font-family: var(--font-display);
-  font-size: clamp(1.5rem, 3vw, 2rem);
-  color: var(--color-white);
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  white-space: nowrap;
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* Focus visible */
 :focus-visible {
-  outline: 3px solid var(--color-orange);
+  outline: 3px solid var(--color-gold);
   outline-offset: 3px;
 }
 
@@ -166,11 +155,40 @@ body {
 
 /* Section padding */
 .section {
-  padding: 6rem 0;
+  padding: 7rem 0;
 }
 .section-sm {
-  padding: 4rem 0;
+  padding: 5rem 0;
 }
 .section-lg {
-  padding: 9rem 0;
+  padding: 10rem 0;
+}
+
+/* Image wrapper */
+.image-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+}
+.image-wrap img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+.image-wrap:hover img {
+  transform: scale(1.03);
+}
+
+/* Dark section text */
+.section-dark {
+  background-color: var(--color-section-dark);
+  color: var(--color-section-dark-text);
+}
+.section-dark h1, .section-dark h2, .section-dark h3, .section-dark h4, .section-dark h5, .section-dark h6 {
+  color: var(--color-section-dark-text);
+}
+.section-dark p {
+  color: rgba(245, 235, 221, 0.85);
 }
